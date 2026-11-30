@@ -1,0 +1,10 @@
+{
+  "description": "Shop exclusive patterned hijabs with multilingual storefront, guest checkout, QRIS payments, order tracking, and admin tools for orders, inventory, and finance.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

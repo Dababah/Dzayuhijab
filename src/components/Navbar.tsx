@@ -1,0 +1,64 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Icon } from "./Icon";
+import { Brand } from "./Brand";
+import { copy, type Lang } from "@/lib/data";
+import { useCart } from "./CartDrawer";
+
+export function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const { lang, setLang, cartCount, setCartOpen } = useCart();
+  const t = copy[lang];
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  return (
+    <header className="nav">
+      <Brand />
+      <nav className={menuOpen ? "nav__links is-open" : "nav__links"} aria-label="Navigasi utama">
+        <Link href="/" className={pathname === "/" ? "active" : ""}>
+          {t.home}
+        </Link>
+        <Link href="/catalog" className={pathname === "/catalog" ? "active" : ""}>
+          {t.catalog}
+        </Link>
+        <a href="/#story">{t.story}</a>
+        <Link href="/track" className={pathname === "/track" ? "active" : ""}>
+          {t.track}
+        </Link>
+      </nav>
+      <div className="nav__actions">
+        <label className="language">
+          <span className="sr-only">Pilih bahasa</span>
+          <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Pilih bahasa">
+            <option value="id">ID · Indonesia</option>
+            <option value="en">EN · English</option>
+            <option value="zh">中文 · 简体</option>
+          </select>
+          <Icon name="chevron" size={16} />
+        </label>
+        <button
+          className="icon-button bag-button"
+          onClick={() => setCartOpen(true)}
+          aria-label={`Keranjang, ${cartCount} item`}
+        >
+          <Icon name="bag" />
+          <span>{cartCount}</span>
+        </button>
+        <button
+          className="icon-button menu-button"
+          onClick={() => setMenuOpen((v) => !v)}
+          aria-label="Buka menu"
+        >
+          <Icon name="menu" />
+        </button>
+      </div>
+    </header>
+  );
+}
