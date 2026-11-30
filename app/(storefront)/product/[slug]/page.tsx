@@ -1,3 +1,4 @@
+﻿import { ProductShell } from "./product-shell";
 import { notFound } from "next/navigation";
 import { products } from "@/lib/data";
 
@@ -14,4 +15,4 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   return <ProductShell product={product} />;
 }
 
-import { ProductShell } from "./product-shell";
+
