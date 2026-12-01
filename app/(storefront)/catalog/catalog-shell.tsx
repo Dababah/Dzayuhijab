@@ -1,12 +1,13 @@
 "use client";
 
-import { copy, products } from "@/lib/data";
+import { products } from "@/lib/data";
 import { ProductCard } from "@/components/ProductCard";
 import { useCart } from "@/components/CartDrawer";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export function CatalogShell() {
-  const { lang, addToCart } = useCart();
-  const t = copy[lang];
+  const { addToCart } = useCart();
+  const { t } = useLanguage();
   return (
     <div className="page section-shell">
       <div className="page-heading">

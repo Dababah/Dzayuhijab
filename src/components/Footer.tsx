@@ -1,28 +1,33 @@
+"use client";
+
 import Link from "next/link";
 import { Brand } from "./Brand";
+import { useLanguage } from "./LanguageProvider";
+import { copy } from "@/lib/data";
 
 export function Footer() {
+  const { t } = useLanguage();
   return (
     <footer>
       <div>
         <Brand light />
         <p>
-          Self-Designed Patterned Hijab
+          {t.home}
           <br />
-          Lembut · Nyaman · Motif Eksklusif
+          {t.featuredSub}
         </p>
       </div>
       <div>
-        <strong>Jelajahi</strong>
-        <Link href="/catalog">Koleksi</Link>
-        <Link href="/track">Lacak pesanan</Link>
-        <Link href="/howaski">Howaski Admin</Link>
+        <strong>{t.catalog}</strong>
+        <Link href="/catalog">{t.catalog}</Link>
+        <Link href="/track">{t.track}</Link>
+        <Link href="/howaski">{t.admin}</Link>
       </div>
       <div>
-        <strong>Informasi</strong>
-        <a href="#">Panduan belanja</a>
-        <a href="#">Perawatan hijab</a>
-        <a href="#">Kebijakan privasi</a>
+        <strong>{t.language}</strong>
+        <a href="#">{t.language}</a>
+        <a href="#">{t.language}</a>
+        <a href="#">{t.language}</a>
       </div>
       <div>
         <strong>Dari Sleman, Yogyakarta</strong>

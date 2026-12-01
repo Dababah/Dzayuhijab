@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(storefront)/layout,_N_T_/(storefront)/motion-spec/layout,_N_T_/(storefront)/motion-spec/page,_N_T_/motion-spec"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/fa902052f1e1998f8d451d3836119c0813406971dd43cf6028c92bf1181dbed2/$/motion-spec",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(storefront)/motion-spec/page"
+    },
+    "isFallback": false
+  }
+}

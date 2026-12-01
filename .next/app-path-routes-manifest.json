@@ -1,0 +1,13 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/(storefront)/howaski/page": "/howaski",
+  "/(storefront)/page": "/",
+  "/(storefront)/components/page": "/components",
+  "/(storefront)/checkout/page": "/checkout",
+  "/(storefront)/track/page": "/track",
+  "/(storefront)/motion-spec/page": "/motion-spec",
+  "/(storefront)/payment/page": "/payment",
+  "/(storefront)/tokens/page": "/tokens",
+  "/(storefront)/catalog/page": "/catalog",
+  "/(storefront)/product/[slug]/page": "/product/[slug]"
+}

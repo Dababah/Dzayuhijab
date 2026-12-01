@@ -1,0 +1,534 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============ AUTH ============
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  role         Role     @default(VIEWER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  sessions     Session[]
+  auditLogs    AuditLog[]
+  cashTxns     CashTransaction[]
+  stockMoves   StockMovement[]
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  VIEWER
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  revokedAt DateTime?
+}
+
+// ============ PRODUK ============
+
+model Product {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String?
+  category    String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  variants    ProductVariant[]
+  images      ProductImage[]
+  pricingTiers PricingTier[]
+}
+
+model ProductVariant {
+  id          String   @id @default(cuid())
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  motif       String
+  color       String?
+  notes       String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  batchInventory BatchInventory[]
+  orderItems  OrderItem[]
+  externalSales ExternalSale[]
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  alt       String?
+  sortOrder Int      @default(0)
+}
+
+model PricingTier {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  minQty    Int
+  price     Decimal  @db.Decimal(15, 0)
+  createdAt DateTime @default(now())
+}
+
+// ============ INVENTORI ============
+
+model Batch {
+  id          String   @id @default(cuid())
+  name        String
+  code        String   @unique
+  startDate   DateTime
+  closeDate   DateTime?
+  status      BatchStatus @default(DRAFT)
+  source      String?
+  notes       String?
+  createdAt   DateTime @default(now())
+  inventory   BatchInventory[]
+  closings    BatchClosing[]
+}
+
+enum BatchStatus {
+  DRAFT
+  ACTIVE
+  CLOSING
+  CLOSED
+  ARCHIVED
+}
+
+model BatchInventory {
+  id          String   @id @default(cuid())
+  batchId     String
+  batch       Batch    @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  variantId   String
+  variant     ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  onHand      Int
+  reservedQty Int      @default(0)
+  initialQty  Int
+  unitCost    Decimal  @db.Decimal(15, 0)
+  version     Int      @default(0)
+  createdAt   DateTime @default(now())
+  movements   StockMovement[]
+  reservations StockReservation[]
+  allocations OrderItemAllocation[]
+  adjustments InventoryAdjustment[]
+
+  @@unique([batchId, variantId])
+  @@index([variantId])
+}
+
+model StockMovement {
+  id          String   @id @default(cuid())
+  batchInventoryId String
+  batchInventory   BatchInventory @relation(fields: [batchInventoryId], references: [id], onDelete: Cascade)
+  type        StockMovementType
+  qty         Int
+  reason      String
+  referenceType String
+  referenceId String
+  actorId     String?
+  actor       User?    @relation(fields: [actorId], references: [id])
+  createdAt   DateTime @default(now())
+
+  @@index([batchInventoryId])
+  @@index([referenceType, referenceId])
+}
+
+enum StockMovementType {
+  PURCHASE_IN
+  PRODUCTION_IN
+  SALE
+  MARKETPLACE_SALE
+  MANUAL_SALE
+  ADJUSTMENT_IN
+  ADJUSTMENT_OUT
+  REJECT
+  RETURN_IN
+  RETURN_OUT
+  TRANSFER_IN
+  TRANSFER_OUT
+}
+
+model StockReservation {
+  id          String   @id @default(cuid())
+  batchInventoryId String
+  batchInventory   BatchInventory @relation(fields: [batchInventoryId], references: [id], onDelete: Cascade)
+  orderItemId String
+  orderItem   OrderItem @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+  qty         Int
+  status      ReservationStatus @default(ACTIVE)
+  createdAt   DateTime @default(now())
+  expiresAt   DateTime
+
+  @@index([status, expiresAt])
+}
+
+enum ReservationStatus {
+  ACTIVE
+  CONSUMED
+  RELEASED
+}
+
+model InventoryAdjustment {
+  id          String   @id @default(cuid())
+  batchInventoryId String
+  batchInventory   BatchInventory @relation(fields: [batchInventoryId], references: [id], onDelete: Cascade)
+  type        AdjustmentType
+  qty         Int
+  reason      String
+  actorId     String?
+  createdAt   DateTime @default(now())
+}
+
+enum AdjustmentType {
+  IN
+  OUT
+}
+
+model BatchClosing {
+  id          String   @id @default(cuid())
+  batchId     String
+  batch       Batch    @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  stockIn     Int
+  sold        Int
+  remaining   Int
+  cogsSold    Decimal  @db.Decimal(15, 0)
+  revenue     Decimal  @db.Decimal(15, 0)
+  grossProfit Decimal  @db.Decimal(15, 0)
+  expenses    Decimal  @db.Decimal(15, 0)
+  inventoryValue Decimal @db.Decimal(15, 0)
+  sellThrough Decimal  @db.Decimal(5, 2)
+  closedBy    String
+  closedAt    DateTime @default(now())
+}
+
+// ============ PENJUALAN ============
+
+model Order {
+  id                String   @id @default(cuid())
+  orderNumber       String   @unique
+  trackingToken     String   @unique
+  channel           Channel  @default(WEBSITE)
+  paymentStatus     PaymentStatus @default(PENDING)
+  fulfillmentStatus FulfillmentStatus @default(UNFULFILLED)
+  customerName      String
+  customerPhone     String
+  subtotal          Decimal  @db.Decimal(15, 0)
+  discount          Decimal  @db.Decimal(15, 0) @default(0)
+  uniqueCode        Int
+  uniqueCodeAmount  Decimal  @db.Decimal(15, 0) @default(0)
+  totalPayable      Decimal  @db.Decimal(15, 0)
+  expiresAt         DateTime
+  paidAt            DateTime?
+  notes             String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  items             OrderItem[]
+  payments          PaymentRecord[]
+  shipment          Shipment?
+  refunds           Refund[]
+  cashTxns          CashTransaction[]
+
+  @@index([paymentStatus, expiresAt])
+  @@index([customerPhone])
+  @@index([createdAt])
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  EXPIRED
+  CANCELLED
+  PARTIALLY_REFUNDED
+  REFUNDED
+}
+
+enum FulfillmentStatus {
+  UNFULFILLED
+  PROCESSING
+  READY_TO_SHIP
+  SHIPPED
+  DELIVERED
+  COMPLETED
+}
+
+enum Channel {
+  WEBSITE
+  WHATSAPP
+  SHOPEE
+  TOKOPEDIA
+  INSTAGRAM
+  TIKTOK
+  OFFLINE
+}
+
+model OrderItem {
+  id          String   @id @default(cuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variantId   String
+  variant     ProductVariant @relation(fields: [variantId], references: [id])
+  qty         Int
+  unitPriceSnapshot Decimal @db.Decimal(15, 0)
+  unitCostSnapshot  Decimal @db.Decimal(15, 0)
+  discountSnapshot  Decimal @db.Decimal(15, 0) @default(0)
+  allocations OrderItemAllocation[]
+  reservations StockReservation[]
+}
+
+model OrderItemAllocation {
+  id               String   @id @default(cuid())
+  orderItemId      String
+  orderItem        OrderItem @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+  batchInventoryId String
+  batchInventory   BatchInventory @relation(fields: [batchInventoryId], references: [id])
+  qty              Int
+  unitCostSnapshot Decimal  @db.Decimal(15, 0)
+  unitPriceSnapshot Decimal @db.Decimal(15, 0)
+  status           AllocationStatus @default(ACTIVE)
+
+  @@unique([orderItemId, batchInventoryId])
+}
+
+enum AllocationStatus {
+  ACTIVE
+  CONSUMED
+  RELEASED
+}
+
+model PaymentRecord {
+  id                 String   @id @default(cuid())
+  orderId            String
+  order              Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  method             String
+  expectedAmount     Decimal  @db.Decimal(15, 0)
+  receivedAmount     Decimal  @db.Decimal(15, 0)
+  paymentReference   String   @unique
+  paidAt             DateTime?
+  verifiedAt         DateTime?
+  verifiedBy         String?
+  verificationStatus VerificationStatus @default(UNVERIFIED)
+  proofNote          String?
+  notes              String?
+  createdAt          DateTime @default(now())
+}
+
+enum VerificationStatus {
+  UNVERIFIED
+  MATCHED
+  AMOUNT_MISMATCH
+  DUPLICATE
+  REJECTED
+}
+
+model Shipment {
+  id          String   @id @default(cuid())
+  orderId     String   @unique
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  recipientName String
+  phone       String
+  province    String
+  city        String
+  district    String
+  address     String
+  courier     String?
+  trackingNumber String?
+  shippingCost Decimal @db.Decimal(15, 0) @default(0)
+  costBorneBy String   @default("BUYER")
+  status      ShipmentStatus @default(NOT_READY)
+  shippedAt   DateTime?
+  deliveredAt DateTime?
+  notes       String?
+  createdAt   DateTime @default(now())
+}
+
+enum ShipmentStatus {
+  NOT_READY
+  READY
+  SHIPPED
+  IN_TRANSIT
+  DELIVERED
+  FAILED
+  RETURNED
+}
+
+model Refund {
+  id          String   @id @default(cuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  amount      Decimal  @db.Decimal(15, 0)
+  reason      String
+  status      RefundStatus @default(PENDING)
+  createdBy   String?
+  createdAt   DateTime @default(now())
+}
+
+enum RefundStatus {
+  PENDING
+  PROCESSED
+  REJECTED
+}
+
+model ExternalSale {
+  id          String   @id @default(cuid())
+  channel     Channel
+  orderId     String?
+  variantId   String
+  variant     ProductVariant @relation(fields: [variantId], references: [id])
+  qty         Int
+  price       Decimal  @db.Decimal(15, 0)
+  feePlatform Decimal  @db.Decimal(15, 0) @default(0)
+  saleDate    DateTime
+  notes       String?
+  createdAt   DateTime @default(now())
+}
+
+// ============ KEUANGAN ============
+
+model CashTransaction {
+  id            String   @id @default(cuid())
+  type          CashType
+  category      String
+  amount        Decimal  @db.Decimal(15, 0)
+  transactionDate DateTime
+  paymentMethod String
+  referenceType String
+  referenceId   String
+  batchId       String?
+  orderId       String?
+  order         Order?   @relation(fields: [orderId], references: [id])
+  description   String
+  createdBy     String?
+  creator       User?    @relation(fields: [createdBy], references: [id])
+  reversedById  String?
+  createdAt     DateTime @default(now())
+
+  @@index([transactionDate])
+  @@index([referenceType, referenceId])
+}
+
+enum CashType {
+  INCOME
+  EXPENSE
+}
+
+model ExpenseCategory {
+  id       String @id @default(cuid())
+  name     String @unique
+  isActive Boolean @default(true)
+}
+
+model AccountingSnapshot {
+  id          String   @id @default(cuid())
+  periodStart DateTime
+  periodEnd   DateTime
+  grossRevenue Decimal @db.Decimal(15, 0)
+  discounts   Decimal  @db.Decimal(15, 0)
+  refunds     Decimal  @db.Decimal(15, 0)
+  netSales    Decimal  @db.Decimal(15, 0)
+  cogs        Decimal  @db.Decimal(15, 0)
+  grossProfit Decimal  @db.Decimal(15, 0)
+  operatingExpenses Decimal @db.Decimal(15, 0)
+  netProfit   Decimal  @db.Decimal(15, 0)
+  cashIn      Decimal  @db.Decimal(15, 0)
+  cashOut     Decimal  @db.Decimal(15, 0)
+  createdAt   DateTime @default(now())
+}
+
+// ============ AI (R3) ============
+
+model VoiceSession {
+  id          String   @id @default(cuid())
+  audioUrl    String?
+  transcript  String?
+  status      String   @default("RECEIVED")
+  createdAt   DateTime @default(now())
+  actions     VoiceAction[]
+}
+
+model VoiceAction {
+  id          String   @id @default(cuid())
+  sessionId   String
+  session     VoiceSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  intent      String
+  entity      String?
+  qty         Int?
+  amount      Decimal? @db.Decimal(15, 0)
+  batchId     String?
+  variantId   String?
+  description String?
+  confidence  Decimal? @db.Decimal(5, 2)
+  validationStatus String @default("RECEIVED")
+  executionStatus  String @default("PENDING")
+  confirmationStatus String @default("PENDING")
+  idempotencyKey String @unique
+  createdAt   DateTime @default(now())
+}
+
+// ============ SISTEM ============
+
+model ChannelLink {
+  id        String   @id @default(cuid())
+  platform  String
+  url       String
+  label     String
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+  description String?
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  actorId     String?
+  actor       User?    @relation(fields: [actorId], references: [id])
+  action      String
+  entityType  String
+  entityId    String?
+  before      Json?
+  after       Json?
+  source      String   @default("WEB")
+  createdAt   DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
+
+model IdempotencyKey {
+  id        String   @id @default(cuid())
+  scope     String
+  key       String
+  response  Json?
+  createdAt DateTime @default(now())
+
+  @@unique([scope, key])
+}
+
+model StoreSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model RateLimit {
+  id        String   @id @default(cuid())
+  scope     String
+  identifier String
+  count     Int      @default(0)
+  windowStart DateTime
+  updatedAt DateTime @updatedAt
+
+  @@unique([scope, identifier])
+}

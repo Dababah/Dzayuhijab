@@ -7,10 +7,11 @@ import { SectionTitle } from "@/components/SectionTitle";
 import { ProductCard } from "@/components/ProductCard";
 import { copy, products } from "@/lib/data";
 import { useCart } from "@/components/CartDrawer";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export function HomeSections() {
-  const { lang, addToCart } = useCart();
-  const t = copy[lang];
+  const { addToCart } = useCart();
+  const { t } = useLanguage();
   const reduce = useReducedMotion();
   const reveal = {
     initial: { opacity: 0, y: reduce ? 0 : 24 },

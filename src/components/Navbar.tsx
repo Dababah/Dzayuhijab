@@ -6,13 +6,15 @@ import { usePathname } from "next/navigation";
 import { Icon } from "./Icon";
 import { Brand } from "./Brand";
 import { copy, type Lang } from "@/lib/data";
+import { useLanguage } from "./LanguageProvider";
 import { useCart } from "./CartDrawer";
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
-  const { lang, setLang, cartCount, setCartOpen } = useCart();
-  const t = copy[lang];
+  const { lang, setLang } = useLanguage();
+  const { cartCount, setCartOpen } = useCart();
+  const t = copy[lang as keyof typeof copy];
 
   useEffect(() => {
     setMenuOpen(false);
@@ -39,7 +41,10 @@ export function Navbar() {
           <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Pilih bahasa">
             <option value="id">ID · Indonesia</option>
             <option value="en">EN · English</option>
-            <option value="zh">中文 · 简体</option>
+            <option value="zh">中文 · Simplified</option>
+            <option value="ja">JA · 日本語</option>
+            <option value="ko">KO · 한국어</option>
+            <option value="th">TH · ภาษาไทย</option>
           </select>
           <Icon name="chevron" size={16} />
         </label>

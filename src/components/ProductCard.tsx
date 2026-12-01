@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon } from "./Icon";
-import { type Product, copy } from "@/lib/data";
+import { type Product, copy, type Lang } from "@/lib/data";
 
 export function ProductCard({
   product,
@@ -11,8 +11,9 @@ export function ProductCard({
   product: Product;
   index: number;
   onAdd: () => void;
-  labels: (typeof copy)["id"];
+  labels: (typeof copy)[Lang];
 }) {
+  const t = labels;
   return (
     <article className="product-card">
       <Link href="/product/seruni-senja" className="product-card__image">

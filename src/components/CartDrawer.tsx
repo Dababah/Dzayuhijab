@@ -1,13 +1,12 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Icon } from "./Icon";
-import { copy, type Lang } from "@/lib/data";
+import { copy } from "@/lib/data";
+import { useLanguage } from "./LanguageProvider";
 
 type CartContextValue = {
-  lang: Lang;
-  setLang: (lang: Lang) => void;
   cartOpen: boolean;
   setCartOpen: (open: boolean) => void;
   cartCount: number;
@@ -17,14 +16,11 @@ type CartContextValue = {
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>("id");
   const [cartOpen, setCartOpen] = useState(false);
   const [cartCount, setCartCount] = useState(1);
 
   const value = useMemo<CartContextValue>(
     () => ({
-      lang,
-      setLang,
       cartOpen,
       setCartOpen,
       cartCount,
@@ -33,7 +29,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         setCartOpen(true);
       },
     }),
-    [lang, cartOpen, cartCount],
+    [cartOpen, cartCount],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
@@ -46,8 +42,8 @@ export function useCart() {
 }
 
 export function CartDrawer() {
-  const { lang, cartOpen, setCartOpen } = useCart();
-  const t = copy[lang];
+  const { cartOpen, setCartOpen } = useCart();
+  const { t } = useLanguage();
   return (
     <AnimatePresence>
       {cartOpen && (

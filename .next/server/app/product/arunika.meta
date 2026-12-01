@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(storefront)/layout,_N_T_/(storefront)/product/layout,_N_T_/(storefront)/product/[slug]/layout,_N_T_/(storefront)/product/[slug]/page,_N_T_/product/arunika"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/ee5a0a5dba8e34afe6eddb7411592e25a3eda49698af5e1a38d7c0f50177a112/$/product/arunika",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(storefront)/product/[slug]/page"
+    },
+    "isFallback": false
+  }
+}

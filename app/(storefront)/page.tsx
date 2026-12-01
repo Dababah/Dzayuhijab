@@ -1,3 +1,5 @@
+"use client";
+
 import { HomeSections } from "./home-sections";
 
 export default function Home() {
