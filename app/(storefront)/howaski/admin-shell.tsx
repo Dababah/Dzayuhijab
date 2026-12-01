@@ -10,7 +10,7 @@ import { formatPrice } from "@/lib/currency";
 export function AdminShell() {
   const { t, lang } = useLanguage();
   const [dark, setDark] = useState(false);
-  const [active, setActive] = useState(t.navDashboard);
+  const [active, setActive] = useState<string>(t.navDashboard);
   const nav = [t.navDashboard, t.navOrders, t.navVerify, t.navInventory, t.navFinance];
   return (
     <div className={dark ? "admin dark" : "admin"}>

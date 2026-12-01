@@ -1,7 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { useLanguage } from "@/components/LanguageProvider";
-import { copy } from "@/lib/data";
 
 export default function NotFound() {
   const { t } = useLanguage();

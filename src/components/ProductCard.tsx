@@ -15,9 +15,10 @@ export function ProductCard({
   labels: (typeof copy)[Lang];
 }) {
   const t = labels;
+  const slug = product.name.toLowerCase().replace(/\s+/g, "-");
   return (
     <article className="product-card">
-      <Link href="/product/seruni-senja" className="product-card__image">
+      <Link href={`/product/${slug}`} className="product-card__image">
         <img
           src="/assets/seruni-hijab.png"
           style={{

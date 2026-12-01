@@ -1,8 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { Icon } from "@/components/Icon";
 import { useLanguage } from "@/components/LanguageProvider";
-import { copy } from "@/lib/data";
 import { formatPrice } from "@/lib/currency";
 
 export default function Payment() {
@@ -23,11 +23,16 @@ export default function Payment() {
         <small>{t.autoCancel}</small>
       </div>
       <div className="qris">
-        <div className="fake-qr" aria-label="Placeholder kode QRIS" />
+        <Image
+          className="qris-image"
+          src="/assets/WhatsApp%20Image%202026-11-29%20at%2021.50.27.jpeg"
+          alt={t.completeQris}
+          width={768}
+          height={1024}
+          priority
+        />
         <p>{t.totalPlusUnique}</p>
-        <strong>
-          {formatPrice(207000)}<strong>.314</strong>
-        </strong>
+        <strong>{formatPrice(207314)}</strong>
         <small>{t.payExact}</small>
       </div>
       <div className="warning">

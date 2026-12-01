@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { Icon } from "@/components/Icon";
 import { SectionTitle } from "@/components/SectionTitle";
 import { ProductCard } from "@/components/ProductCard";
-import { copy, products } from "@/lib/data";
+import { products } from "@/lib/data";
 import { formatPrice } from "@/lib/currency";
 import { useCart } from "@/components/CartDrawer";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -122,9 +122,6 @@ export function HomeSections() {
           <div className="ornament" />
           <p>{t.storyIntro}</p>
           <p className="signature">{t.storySignature}</p>
-          <a className="text-link" href="#">
-            {t.storyReadMore} <Icon name="arrow" />
-          </a>
         </motion.div>
       </section>
 
@@ -154,14 +151,14 @@ export function HomeSections() {
         </div>
       </motion.section>
 
-      <section className="channels section-shell">
+      <section id="channels" className="channels section-shell">
         <SectionTitle
           eyebrow={t.channelsEyebrow}
           title={t.channelsTitle}
           body={t.channelsBody}
         />
         <div className="channel-grid">
-          <a href="#">
+          <a href="https://www.instagram.com/hijab.bydzayu_/" target="_blank" rel="noreferrer">
             <span>IG</span>
             <div>
               <strong>{t.channelInstagram}</strong>
@@ -169,15 +166,14 @@ export function HomeSections() {
             </div>
             <Icon name="arrow" />
           </a>
-          <a href="#">
+          <div>
             <span>WA</span>
             <div>
               <strong>{t.channelWhatsApp}</strong>
               <small>{t.channelWADesc}</small>
             </div>
-            <Icon name="arrow" />
-          </a>
-          <a href="#">
+          </div>
+          <a href="https://www.tiktok.com/@dzayuhijab" target="_blank" rel="noreferrer">
             <span>TK</span>
             <div>
               <strong>{t.channelTikTok}</strong>

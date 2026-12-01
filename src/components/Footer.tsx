@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { Brand } from "./Brand";
 import { useLanguage } from "./LanguageProvider";
+import { type Lang } from "@/lib/data";
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { t, lang, setLang } = useLanguage();
   return (
     <footer>
       <div>
@@ -24,7 +25,17 @@ export function Footer() {
       </div>
       <div>
         <strong>{t.language}</strong>
-        <a href="#">{t.language}</a>
+        <label className="footer-language">
+          <span className="sr-only">Select language</span>
+          <select value={lang} onChange={(event) => setLang(event.target.value as Lang)} aria-label="Select language">
+            <option value="id">ID · Indonesia</option>
+            <option value="en">EN · English</option>
+            <option value="zh">中文 · Simplified</option>
+            <option value="ja">JA · 日本語</option>
+            <option value="ko">KO · 한국어</option>
+            <option value="th">TH · ภาษาไทย</option>
+          </select>
+        </label>
       </div>
       <div>
         <strong>Dari Sleman, Yogyakarta</strong>
