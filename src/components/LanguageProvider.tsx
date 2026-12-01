@@ -9,6 +9,21 @@ type LanguageContext = {
   t: (typeof copy)[Lang];
 };
 
+const LANGS: Lang[] = ["id", "en", "zh", "ja", "ko", "th"];
+
+function detectLang(): Lang {
+  const candidates = [...(navigator.languages ?? []), navigator.language ?? ""];
+  for (const raw of candidates) {
+    const tag = raw.toLowerCase();
+    const base = tag.split("-")[0];
+    const match = LANGS.find((l) => tag === l || base === l);
+    if (match) return match;
+    if (base === "zh") return "zh";
+    if (base === "in") return "id";
+  }
+  return "en";
+}
+
 const LanguageContext = createContext<LanguageContext | null>(null);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
@@ -16,10 +31,18 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const saved = localStorage.getItem("dzayu-lang") as Lang | null;
-    if (saved && ["id", "en", "zh", "ja", "ko", "th"].includes(saved)) {
+    if (saved && LANGS.includes(saved)) {
       setLangState(saved);
+      return;
     }
+    const detected = detectLang();
+    setLangState(detected);
+    localStorage.setItem("dzayu-lang", detected);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   const setLang = (l: Lang) => {
     setLangState(l);

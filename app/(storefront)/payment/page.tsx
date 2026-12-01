@@ -1,35 +1,41 @@
+"use client";
+
 import { Icon } from "@/components/Icon";
+import { useLanguage } from "@/components/LanguageProvider";
+import { copy } from "@/lib/data";
+import { formatPrice } from "@/lib/currency";
 
 export default function Payment() {
+  const { t } = useLanguage();
   return (
     <div className="payment narrow-page">
       <span className="status-pill pending">
         <Icon name="clock" />
-        Menunggu pembayaran
+        {t.pendingPayment}
       </span>
-      <h1>Selesaikan pembayaran QRIS</h1>
+      <h1>{t.completeQris}</h1>
       <p>
-        Pesanan <strong>DZY-8K4P2M</strong> sudah dibuat. Stok Kakak kami simpan sementara.
+        {t.orderCreated} <strong>DZY-8K4P2M</strong>. {t.stockReserved}
       </p>
       <div className="countdown">
-        <span>Selesaikan dalam</span>
+        <span>{t.completeWithin}</span>
         <strong>05 : 42 : 18</strong>
-        <small>Pesanan otomatis dibatalkan saat waktu habis</small>
+        <small>{t.autoCancel}</small>
       </div>
       <div className="qris">
         <div className="fake-qr" aria-label="Placeholder kode QRIS" />
-        <p>Total + kode unik</p>
+        <p>{t.totalPlusUnique}</p>
         <strong>
-          Rp207.<strong>314</strong>
+          {formatPrice(207000)}<strong>.314</strong>
         </strong>
-        <small>Bayar tepat hingga 3 digit terakhir</small>
+        <small>{t.payExact}</small>
       </div>
       <div className="warning">
         <Icon name="alert" />
-        <span>Pembayaran belum dianggap lunas sampai diverifikasi admin.</span>
+        <span>{t.notPaidUntilVerified}</span>
       </div>
       <button className="button button--primary">
-        Konfirmasi via WhatsApp <Icon name="arrow" />
+        {t.confirmViaWhatsapp} <Icon name="arrow" />
       </button>
     </div>
   );

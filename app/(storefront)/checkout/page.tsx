@@ -1,66 +1,72 @@
+"use client";
+
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { useLanguage } from "@/components/LanguageProvider";
+import { copy } from "@/lib/data";
+import { formatPrice } from "@/lib/currency";
 
 export default function Checkout() {
+  const { t } = useLanguage();
   return (
     <div className="checkout page section-shell">
       <div>
-        <p className="eyebrow">Guest Checkout</p>
-        <h1>Data pengiriman</h1>
+        <p className="eyebrow">{t.checkout}</p>
+        <h1>{t.shippingDetails}</h1>
         <form className="checkout-form" action="#">
           <label>
-            Nama lengkap
-            <input placeholder="Nama penerima" />
+            {t.fullName}
+            <input placeholder={t.recipientName} />
           </label>
           <label>
-            Nomor WhatsApp
+            {t.whatsapp}
             <input placeholder="08xx xxxx xxxx" />
           </label>
           <label className="full">
-            Alamat lengkap
-            <textarea placeholder="Nama jalan, nomor rumah, kelurahan, kecamatan" />
+            {t.fullAddress}
+            <textarea placeholder={t.addressPlaceholder} />
           </label>
           <label>
-            Kota / Kabupaten
+            {t.city}
             <input placeholder="Sleman" />
           </label>
           <label>
-            Kode pos
+            {t.postalCode}
             <input placeholder="55581" />
           </label>
           <Link
             href="/payment"
             className="button button--primary"
           >
-            Buat pesanan <Icon name="arrow" />
+            {t.createOrder} <Icon name="arrow" />
           </Link>
         </form>
       </div>
       <aside className="order-card">
-        <h2>Ringkasan</h2>
+        <h2>{t.orderSummary}</h2>
         <div className="cart-item">
           <img src="/assets/seruni-hijab.png" alt="" />
           <div>
             <strong>Seruni Senja</strong>
-            <span>1 × Rp189.000</span>
+            <span>1 × {formatPrice(189000)}</span>
           </div>
         </div>
         <p>
-          <span>Subtotal</span>
-          <b>Rp189.000</b>
+          <span>{t.subtotal}</span>
+          <b>{formatPrice(189000)}</b>
         </p>
         <p>
-          <span>Pengiriman</span>
-          <b>Rp18.000</b>
+          <span>{t.shipping}</span>
+          <b>{formatPrice(18000)}</b>
         </p>
         <p className="total">
-          <span>Total</span>
-          <b>Rp207.000</b>
+          <span>{t.total}</span>
+          <b>{formatPrice(207000)}</b>
         </p>
         <Link href="/payment" className="button button--primary">
-          Buat pesanan <Icon name="arrow" />
+          {t.createOrder} <Icon name="arrow" />
         </Link>
-        <small>Dengan melanjutkan, Kakak menyetujui kebijakan pesanan Dzayu.</small>
+        <small>{t.terms}</small>
       </aside>
     </div>
   );
