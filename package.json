@@ -8,7 +8,9 @@
     "build": "next build",
     "start": "next start -p 8443",
     "lint": "next lint",
-    "format": "oxfmt"
+    "format": "oxfmt",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "node prisma/seed.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

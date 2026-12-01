@@ -11,14 +11,13 @@ export function ProductCard({
 }: {
   product: Product;
   index: number;
-  onAdd: () => void;
+  onAdd: (product: Product) => void;
   labels: (typeof copy)[Lang];
 }) {
   const t = labels;
-  const slug = product.name.toLowerCase().replace(/\s+/g, "-");
   return (
     <article className="product-card">
-      <Link href={`/product/${slug}`} className="product-card__image">
+      <Link href={`/product/${product.slug}`} className="product-card__image">
         <img
           src="/assets/seruni-hijab.png"
           style={{
@@ -34,7 +33,7 @@ export function ProductCard({
         />
         <span className="stock-badge">
           <Icon name="alert" size={14} />
-          {product.stock}
+          {labels.stock}
         </span>
         <div className="swatches">
           <i />
@@ -49,7 +48,7 @@ export function ProductCard({
           <strong>{formatPrice(product.price)}</strong>
         </div>
         <button
-          onClick={onAdd}
+          onClick={() => onAdd(product)}
           className="icon-button add-button"
           aria-label={`${labels.add} ${product.name}`}
         >

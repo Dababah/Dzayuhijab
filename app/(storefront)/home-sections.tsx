@@ -41,7 +41,7 @@ export function HomeSections() {
           <h1 aria-label={t.hero}>
             {t.hero.split(" ").map((word, i) => (
               <motion.span
-                key={i}
+                key={`hero-word-${i}-${word}`}
                 initial={{ opacity: 0, y: reduce ? 0 : 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.12 + i * 0.06, duration: 0.48, ease: [0.2, 0, 0, 1] }}
@@ -64,11 +64,11 @@ export function HomeSections() {
             transition={{ delay: 0.62 }}
             className="hero__ctas"
           >
-            <Link className="button button--white" href="/catalog">
+            <Link className="button button--white" href="/catalog" key="shop-link">
               {t.shop}
               <Icon name="arrow" />
             </Link>
-            <a className="button button--glass" href="#story">
+            <a key="story-link" className="button button--glass" href="#story">
               {t.storyCta}
             </a>
           </motion.div>
@@ -85,17 +85,21 @@ export function HomeSections() {
 
       <section className="values section-shell">
         {t.values.map((v, i) => (
-          <motion.div {...reveal} transition={{ ...reveal.transition, delay: i * 0.06 }} key={v}>
-            <span>0{i + 1}</span>
-            <strong>{v}</strong>
-            <p>{t.valueDesc[i]}</p>
+          <motion.div
+            {...reveal}
+            transition={{ ...reveal.transition, delay: i * 0.06 }}
+            key={`value-${i}`}
+          >
+            <span key={`value-number-${i}`}>0{i + 1}</span>
+            <strong key={`value-title-${i}`}>{v}</strong>
+            <p key={`value-description-${i}`}>{t.valueDesc[i]}</p>
           </motion.div>
         ))}
       </section>
 
-      <motion.section {...reveal} className="collection section-shell">
-        <SectionTitle eyebrow={t.catalog} title={t.featured} body={t.featuredSub} />
-        <div className="product-grid">
+      <motion.section {...reveal} className="collection section-shell" key="collection-section">
+        <SectionTitle key="collection-title" eyebrow={t.catalog} title={t.featured} body={t.featuredSub} />
+        <div className="product-grid" key="collection-products">
           {products.map((product, i) => (
             <ProductCard
               product={product}
@@ -106,32 +110,38 @@ export function HomeSections() {
             />
           ))}
         </div>
-        <Link className="text-link" href="/catalog">
+        <Link className="text-link" href="/catalog" key="collection-link">
           {t.viewAll} <Icon name="arrow" />
         </Link>
       </motion.section>
 
       <section id="story" className="story section-shell">
         <motion.div {...reveal} className="story__visual">
-          <img src="/assets/dzayu-brand.jpg" alt="Monogram Dzayu Hijab di atas kain satin biru" />
-          <span>Est. Sleman · 2026</span>
+          <img
+            key="story-image"
+            src="/assets/WhatsApp%20Image%202026-12-01%20at%2010.07.26.jpeg"
+            alt="Dzayu Hijab's limited-run patterned hijab collection"
+            loading="lazy"
+            decoding="async"
+          />
+          <span key="story-establishment">Est. Sleman · 2026</span>
         </motion.div>
         <motion.div {...reveal} className="story__copy">
-          <p className="eyebrow">{t.storyTitle}</p>
-          <h2>{t.storySub}</h2>
-          <div className="ornament" />
-          <p>{t.storyIntro}</p>
-          <p className="signature">{t.storySignature}</p>
+          <p className="eyebrow" key="story-eyebrow">{t.storyTitle}</p>
+          <h2 key="story-heading">{t.storySub}</h2>
+          <div className="ornament" key="story-ornament" />
+          <p key="story-intro">{t.storyIntro}</p>
+          <p className="signature" key="story-signature">{t.storySignature}</p>
         </motion.div>
       </section>
 
-      <motion.section {...reveal} className="bundle">
-        <div>
+      <motion.section {...reveal} className="bundle" key="bundle-section">
+        <div key="bundle-copy">
           <p className="eyebrow eyebrow--light">{t.bundleEyebrow}</p>
           <h2>{t.bundle}</h2>
           <p>{t.bundleSub}</p>
         </div>
-        <div className="bundle__tiers">
+        <div className="bundle__tiers" key="bundle-tiers">
           <div>
             <span>1</span>
             <strong>{formatPrice(189000)}</strong>

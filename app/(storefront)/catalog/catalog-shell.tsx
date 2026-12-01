@@ -10,7 +10,7 @@ export function CatalogShell() {
   const { addToCart } = useCart();
   const { t } = useLanguage();
   const [filter, setFilter] = useState<"all" | "botanical" | "floral">("all");
-  const [sort, setSort] = useState<"newest" | "price" | "stock">("newest");
+  const [sort, setSort] = useState<"newest" | "price">("newest");
   const visibleProducts = useMemo(() => {
     const filtered = products.filter((product) => {
       if (filter === "all") return true;
@@ -19,10 +19,6 @@ export function CatalogShell() {
 
     return filtered.sort((a, b) => {
       if (sort === "price") return a.price - b.price;
-      if (sort === "stock") {
-        const stockCount = (value: string) => Number(value.match(/\d+/)?.[0] ?? 0);
-        return stockCount(a.stock) - stockCount(b.stock);
-      }
       return 0;
     });
   }, [filter, sort]);
@@ -43,7 +39,6 @@ export function CatalogShell() {
           <select value={sort} onChange={(event) => setSort(event.target.value as typeof sort)}>
             <option value="newest">{t.sortNewest}</option>
             <option value="price">{t.sortPriceLow}</option>
-            <option value="stock">{t.sortStockLow}</option>
           </select>
         </label>
       </div>
