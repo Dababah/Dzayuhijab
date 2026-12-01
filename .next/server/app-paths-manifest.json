@@ -1,13 +1,13 @@
 {
   "/_not-found/page": "app/_not-found/page.js",
   "/(storefront)/howaski/page": "app/(storefront)/howaski/page.js",
+  "/(storefront)/catalog/page": "app/(storefront)/catalog/page.js",
   "/(storefront)/components/page": "app/(storefront)/components/page.js",
-  "/(storefront)/checkout/page": "app/(storefront)/checkout/page.js",
   "/(storefront)/motion-spec/page": "app/(storefront)/motion-spec/page.js",
   "/(storefront)/page": "app/(storefront)/page.js",
-  "/(storefront)/catalog/page": "app/(storefront)/catalog/page.js",
+  "/(storefront)/checkout/page": "app/(storefront)/checkout/page.js",
   "/(storefront)/payment/page": "app/(storefront)/payment/page.js",
-  "/(storefront)/track/page": "app/(storefront)/track/page.js",
   "/(storefront)/tokens/page": "app/(storefront)/tokens/page.js",
+  "/(storefront)/track/page": "app/(storefront)/track/page.js",
   "/(storefront)/product/[slug]/page": "app/(storefront)/product/[slug]/page.js"
 }

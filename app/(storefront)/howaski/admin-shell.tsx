@@ -3,69 +3,77 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { Icon } from "@/components/Icon";
+import { useLanguage } from "@/components/LanguageProvider";
+import { copy } from "@/lib/data";
+import { formatPrice } from "@/lib/currency";
 
 export function AdminShell() {
+  const { t, lang } = useLanguage();
   const [dark, setDark] = useState(false);
-  const [active, setActive] = useState("Dashboard");
-  const nav = ["Dashboard", "Pesanan", "Verifikasi", "Inventori", "Keuangan"];
+  const [active, setActive] = useState(t.navDashboard);
+  const nav = [t.navDashboard, t.navOrders, t.navVerify, t.navInventory, t.navFinance];
   return (
     <div className={dark ? "admin dark" : "admin"}>
       <aside className="admin-side">
         <div className="howaski">
           <b>H</b>
           <span>
-            <strong>Howaski</strong>
-            <small>Dzayu Operations</small>
+            <strong>{t.adminTitle}</strong>
+            <small>{t.adminSub}</small>
           </span>
         </div>
         <nav>
           {nav.map((n, i) => (
-            <button onClick={() => setActive(n)} className={active === n ? "active" : ""} key={n}>
+            <button
+              onClick={() => setActive(n)}
+              className={active === n ? "active" : ""}
+              key={n}
+            >
               <Icon name={["grid", "orders", "check", "box", "wallet"][i]} />
               {n}
-              {n === "Verifikasi" && <em>6</em>}
+              {n === t.navVerify && <em>6</em>}
             </button>
           ))}
         </nav>
         <div className="admin-profile">
           <span>NA</span>
           <div>
-            <strong>Nadia A.</strong>
-            <small>Owner</small>
+            <strong>{t.profileName}</strong>
+            <small>{t.profileRole}</small>
           </div>
         </div>
       </aside>
       <main className="admin-main">
         <header>
           <div>
-            <p>Rabu, 16 Desember 2026</p>
+            <p>{t.dateLabel}</p>
             <h1>{active}</h1>
           </div>
           <div>
-            <button className="icon-button" onClick={() => setDark(!dark)} aria-label="Ganti tema">
+            <button className="icon-button" onClick={() => setDark(!dark)} aria-label={t.themeToggle}>
               <Icon name={dark ? "sun" : "moon"} />
             </button>
-            <button className="button button--primary">+ Pesanan manual</button>
+            <button className="button button--primary">{t.adminManualOrder}</button>
           </div>
         </header>
         <section className="admin-banner">
           <div>
             <Icon name="alert" />
             <span>
-              <strong>6 pembayaran perlu diverifikasi</strong>
-              <small>Pesanan terdekat kedaluwarsa dalam 24 menit.</small>
+              <strong>{t.verifyBanner}</strong>
+              <small>{t.verifyBannerSub}</small>
             </span>
           </div>
           <button>
-            Periksa sekarang <Icon name="arrow" />
+            {t.verifyButton} <Icon name="arrow" />
           </button>
         </section>
         <section className="kpis">
           {[
-            ["Pendapatan hari ini", "Rp4.872.000", "+18,4%"],
-            ["Pesanan baru", "24", "+6 hari ini"],
-            ["Menunggu verifikasi", "6", "Terdekat 24m"],
-            ["Stok tersedia", "186", "12 hampir habis"],
+            [t.kpiRevenue, formatPrice(4872000), "+18,4%"],
+            [t.kpiOrders, "24", "+6 hari ini"],
+            [t.kpiPending, "6", "Terdekat 24m"],
+            [t.kpiStock, "186", "12 hampir habis"],
           ].map((k, i) => (
             <motion.article
               initial={{ opacity: 0, y: 10 }}
@@ -83,28 +91,28 @@ export function AdminShell() {
           <section className="panel payments">
             <div className="panel-head">
               <div>
-                <h2>Antrian pembayaran</h2>
-                <p>Diurutkan dari waktu kedaluwarsa terdekat</p>
+                <h2>{t.panelPayments}</h2>
+                <p>{t.panelPaymentsSub}</p>
               </div>
-              <button>Lihat semua</button>
+              <button>{t.viewAllOrders}</button>
             </div>
             <div className="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Pesanan</th>
-                    <th>Pelanggan</th>
-                    <th>Total</th>
-                    <th>Sisa waktu</th>
-                    <th>Status</th>
+                    <th>{t.tableOrder}</th>
+                    <th>{t.tableCustomer}</th>
+                    <th>{t.tableTotal}</th>
+                    <th>{t.tableTimeLeft}</th>
+                    <th>{t.tableStatus}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {[
-                    ["DZY-8K4P2M", "Alya Putri", "Rp207.314", "24m"],
-                    ["DZY-3B7N9Q", "Citra Aulia", "Rp378.082", "1j 12m"],
-                    ["DZY-6R2L5A", "Rina Maharani", "Rp207.629", "2j 08m"],
-                    ["DZY-9M1X4K", "Dewi Lestari", "Rp537.143", "3j 41m"],
+                    ["DZY-8K4P2M", "Alya Putri", formatPrice(207314), "24m"],
+                    ["DZY-3B7N9Q", "Citra Aulia", formatPrice(378082), "1j 12m"],
+                    ["DZY-6R2L5A", "Rina Maharani", formatPrice(207629), "2j 08m"],
+                    ["DZY-9M1X4K", "Dewi Lestari", formatPrice(537143), "3j 41m"],
                   ].map((r, i) => (
                     <tr key={r[0]}>
                       <td>
@@ -128,10 +136,10 @@ export function AdminShell() {
           <section className="panel chart">
             <div className="panel-head">
               <div>
-                <h2>Penjualan 7 hari</h2>
-                <p>Pesanan terverifikasi</p>
+                <h2>{t.panelSales}</h2>
+                <p>{t.panelSalesSub}</p>
               </div>
-              <strong>Rp18,4 jt</strong>
+              <strong>{formatPrice(18400000)}</strong>
             </div>
             <div className="bars">
               {[42, 58, 46, 75, 62, 88, 72].map((h, i) => (

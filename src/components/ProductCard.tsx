@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "./Icon";
 import { type Product, copy, type Lang } from "@/lib/data";
+import { formatPrice } from "@/lib/currency";
 
 export function ProductCard({
   product,
@@ -44,7 +45,7 @@ export function ProductCard({
         <div>
           <p>{product.note}</p>
           <h3>{product.name}</h3>
-          <strong>{product.price}</strong>
+          <strong>{formatPrice(product.price)}</strong>
         </div>
         <button
           onClick={onAdd}

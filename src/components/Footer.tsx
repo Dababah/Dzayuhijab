@@ -1,9 +1,8 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { Brand } from "./Brand";
 import { useLanguage } from "./LanguageProvider";
-import { copy } from "@/lib/data";
 
 export function Footer() {
   const { t } = useLanguage();
@@ -25,8 +24,6 @@ export function Footer() {
       </div>
       <div>
         <strong>{t.language}</strong>
-        <a href="#">{t.language}</a>
-        <a href="#">{t.language}</a>
         <a href="#">{t.language}</a>
       </div>
       <div>

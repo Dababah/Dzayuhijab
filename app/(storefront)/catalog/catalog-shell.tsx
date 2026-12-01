@@ -11,20 +11,20 @@ export function CatalogShell() {
   return (
     <div className="page section-shell">
       <div className="page-heading">
-        <p className="eyebrow">Koleksi Dzayu</p>
-        <h1>Temukan motif yang terasa seperti Kakak.</h1>
-        <p>Setiap motif hadir dalam jumlah terbatas untuk menjaga keistimewaannya.</p>
+        <p className="eyebrow">{t.catalog}</p>
+        <h1>{t.featured}</h1>
+        <p>{t.featuredSub}</p>
       </div>
       <div className="catalog-toolbar">
-        <button>Semua motif</button>
-        <button>Botanical</button>
-        <button>Geometris</button>
+        <button>{t.filterAll}</button>
+        <button>{t.filterBotanical}</button>
+        <button>{t.filterGeometric}</button>
         <label>
-          Urutkan{" "}
+          {t.sortLabel}
           <select>
-            <option>Terbaru</option>
-            <option>Harga terendah</option>
-            <option>Stok tersedikit</option>
+            <option>{t.sortNewest}</option>
+            <option>{t.sortPriceLow}</option>
+            <option>{t.sortStockLow}</option>
           </select>
         </label>
       </div>

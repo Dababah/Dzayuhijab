@@ -6,6 +6,7 @@ import { Icon } from "@/components/Icon";
 import { SectionTitle } from "@/components/SectionTitle";
 import { ProductCard } from "@/components/ProductCard";
 import { copy, products } from "@/lib/data";
+import { formatPrice } from "@/lib/currency";
 import { useCart } from "@/components/CartDrawer";
 import { useLanguage } from "@/components/LanguageProvider";
 
@@ -83,23 +84,17 @@ export function HomeSections() {
       </section>
 
       <section className="values section-shell">
-        {["Lembut", "Nyaman", "Motif Eksklusif"].map((v, i) => (
+        {t.values.map((v, i) => (
           <motion.div {...reveal} transition={{ ...reveal.transition, delay: i * 0.06 }} key={v}>
             <span>0{i + 1}</span>
             <strong>{v}</strong>
-            <p>
-              {i === 0
-                ? "Voal premium yang ringan dan jatuh."
-                : i === 1
-                  ? "Nyaman dikenakan sepanjang hari."
-                  : "Dirancang sendiri, dicetak terbatas."}
-            </p>
+            <p>{t.valueDesc[i]}</p>
           </motion.div>
         ))}
       </section>
 
       <motion.section {...reveal} className="collection section-shell">
-        <SectionTitle eyebrow="Koleksi Terbaru" title={t.featured} body={t.featuredSub} />
+        <SectionTitle eyebrow={t.catalog} title={t.featured} body={t.featuredSub} />
         <div className="product-grid">
           {products.map((product, i) => (
             <ProductCard
@@ -112,7 +107,7 @@ export function HomeSections() {
           ))}
         </div>
         <Link className="text-link" href="/catalog">
-          Lihat semua koleksi <Icon name="arrow" />
+          {t.viewAll} <Icon name="arrow" />
         </Link>
       </motion.section>
 
@@ -122,75 +117,71 @@ export function HomeSections() {
           <span>Est. Sleman · 2026</span>
         </motion.div>
         <motion.div {...reveal} className="story__copy">
-          <p className="eyebrow">Tentang Dzayu</p>
-          <h2>Dari Yogyakarta, untuk setiap cerita perempuan.</h2>
+          <p className="eyebrow">{t.storyTitle}</p>
+          <h2>{t.storySub}</h2>
           <div className="ornament" />
-          <p>
-            Berawal dari kecintaan pada motif dan kain, Dzayu menghadirkan hijab yang tidak sekadar
-            melengkapi penampilan. Setiap motif dirancang sendiri, lalu diproduksi terbatas agar
-            terasa personal.
-          </p>
-          <p className="signature">Dibuat dengan hati di Sleman.</p>
+          <p>{t.storyIntro}</p>
+          <p className="signature">{t.storySignature}</p>
           <a className="text-link" href="#">
-            Baca cerita kami <Icon name="arrow" />
+            {t.storyReadMore} <Icon name="arrow" />
           </a>
         </motion.div>
       </section>
 
       <motion.section {...reveal} className="bundle">
         <div>
-          <p className="eyebrow eyebrow--light">Harga Bundel</p>
+          <p className="eyebrow eyebrow--light">{t.bundleEyebrow}</p>
           <h2>{t.bundle}</h2>
           <p>{t.bundleSub}</p>
         </div>
         <div className="bundle__tiers">
           <div>
-            <span>1 helai</span>
-            <strong>Rp189.000</strong>
-            <small>Harga reguler</small>
+            <span>1</span>
+            <strong>{formatPrice(189000)}</strong>
+            <small>{t.viewAll}</small>
           </div>
           <div className="is-best">
-            <em>Paling disukai</em>
-            <span>2 helai</span>
-            <strong>Rp359.000</strong>
-            <small>Hemat Rp19.000</small>
+            <em>{t.bundle}</em>
+            <span>2</span>
+            <strong>{formatPrice(359000)}</strong>
+            <small>{t.viewAll}</small>
           </div>
           <div>
-            <span>3 helai</span>
-            <strong>Rp519.000</strong>
-            <small>Hemat Rp48.000</small>
+            <span>3</span>
+            <strong>{formatPrice(519000)}</strong>
+            <small>{t.viewAll}</small>
           </div>
         </div>
       </motion.section>
 
       <section className="channels section-shell">
         <SectionTitle
-          eyebrow="Kanal Resmi"
-          title="Temukan kami di ruang favorit Kakak"
-          body="Belanja dan bertanya hanya melalui kanal resmi Dzayu Hijab."
+          eyebrow={t.channelsEyebrow}
+          title={t.channelsTitle}
+          body={t.channelsBody}
         />
         <div className="channel-grid">
           <a href="#">
             <span>IG</span>
             <div>
-              <strong>Instagram</strong>
-              <small>@hijab.bydzayu_</small>
+              <strong>{t.channelInstagram}</strong>
+              <small>{t.channelIGHandle}</small>
             </div>
             <Icon name="arrow" />
           </a>
           <a href="#">
             <span>WA</span>
             <div>
-              <strong>WhatsApp</strong>
-              <small>Konsultasi & konfirmasi</small>
+              <strong>{t.channelWhatsApp}</strong>
+              <small>{t.channelWADesc}</small>
             </div>
             <Icon name="arrow" />
           </a>
           <a href="#">
             <span>TK</span>
             <div>
-              <strong>TikTok Shop</strong>
-              <small>@dzayuhijab</small>
+              <strong>{t.channelTikTok}</strong>
+              <small>{t.channelTKHandle}</small>
             </div>
             <Icon name="arrow" />
           </a>

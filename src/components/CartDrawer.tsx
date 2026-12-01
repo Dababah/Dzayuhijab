@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Icon } from "./Icon";
 import { copy } from "@/lib/data";
 import { useLanguage } from "./LanguageProvider";
+import { formatPrice } from "@/lib/currency";
 
 type CartContextValue = {
   cartOpen: boolean;
@@ -65,8 +66,8 @@ export function CartDrawer() {
           >
             <div className="drawer-head">
               <div>
-                <p className="eyebrow">Keranjang</p>
-                <h2>Pilihan Kakak</h2>
+                <p className="eyebrow">{t.cart}</p>
+                <h2>{t.cartTitle}</h2>
               </div>
               <button className="icon-button" onClick={() => setCartOpen(false)}>
                 ×
@@ -76,27 +77,27 @@ export function CartDrawer() {
               <img src="/assets/seruni-hijab.png" alt="Seruni Senja" />
               <div>
                 <strong>Seruni Senja</strong>
-                <span>Voal Premium · 1 pcs</span>
-                <p>Rp189.000</p>
+                <span>{t.cartItem}</span>
+                <p>{formatPrice(189000)}</p>
               </div>
             </div>
             <div className="cart-summary">
-              <span>Subtotal</span>
-              <strong>Rp189.000</strong>
+              <span>{t.cartSubtotal}</span>
+              <strong>{formatPrice(189000)}</strong>
             </div>
             <p className="cart-help">
               <Icon name="clock" />
-              Stok baru direservasi setelah checkout.
+              {t.cartHelp}
             </p>
             <a
               href="/checkout"
               onClick={() => setCartOpen(false)}
               className="button button--primary"
             >
-              Lanjut checkout <Icon name="arrow" />
+              {t.cartCheckout} <Icon name="arrow" />
             </a>
             <button className="text-button" onClick={() => setCartOpen(false)}>
-              {t.catalog}
+              {t.cartContinue}
             </button>
           </motion.aside>
         </>

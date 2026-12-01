@@ -1,14 +1,17 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { useLanguage } from "@/components/LanguageProvider";
+import { copy } from "@/lib/data";
 
 export default function NotFound() {
+  const { t } = useLanguage();
   return (
     <div className="narrow-page">
-      <p className="eyebrow">404 · Halaman tidak ditemukan</p>
-      <h1>Sepertinya Kakak tersesat di antara motif.</h1>
-      <p>Halaman yang dicari mungkin sudah dipindahkan atau tidak tersedia.</p>
+      <p className="eyebrow">{t.notFoundEyebrow}</p>
+      <h1>{t.notFoundTitle}</h1>
+      <p>{t.notFoundBody}</p>
       <Link className="button button--primary" href="/">
-        Kembali ke beranda <Icon name="arrow" />
+        {t.notFoundBack} <Icon name="arrow" />
       </Link>
     </div>
   );
