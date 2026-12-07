@@ -1,13 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { products } from "@/lib/data";
 import { ProductCard } from "@/components/ProductCard";
 import { useCart } from "@/components/CartDrawer";
 import { useLanguage } from "@/components/LanguageProvider";
 
 export function CatalogShell() {
-  const { addToCart } = useCart();
+  const { addToCart, cartCount } = useCart();
   const { t } = useLanguage();
   const [filter, setFilter] = useState<"all" | "botanical" | "floral">("all");
   const [sort, setSort] = useState<"newest" | "price">("newest");
@@ -53,6 +54,13 @@ export function CatalogShell() {
         ))}
       </div>
       {visibleProducts.length === 0 && <p className="catalog-empty">{t.emptyCatalog}</p>}
+      {cartCount > 0 && (
+        <div className="catalog-cta">
+          <Link href="/checkout" className="btn btn--primary">
+            {t.cartCheckout}
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

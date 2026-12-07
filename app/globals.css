@@ -687,6 +687,11 @@ h3 {
   letter-spacing: 0.1em;
   border-radius: var(--radius) var(--radius) 0 0;
 }
+.bundle__cta {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
 .channels {
   padding-block: 100px;
 }
@@ -849,6 +854,14 @@ footer > small {
 }
 .catalog-grid {
   row-gap: 50px;
+}
+.catalog-cta {
+  margin-top: 40px;
+  text-align: center;
+}
+.catalog-cta .btn {
+  min-width: 240px;
+  justify-content: center;
 }
 .pdp {
   display: grid;
@@ -1647,6 +1660,21 @@ footer > small {
   }
   .bundle {
     grid-template-columns: 1fr;
+  }
+  .bundle__tiers {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .bundle__tiers > div {
+    min-height: 0;
+    padding: 16px;
+  }
+  .bundle__tiers strong {
+    font-size: 1.1rem;
+    margin: 6px 0;
+  }
+  .bundle__cta {
+    margin-top: 16px;
   }
   .checkout {
     grid-template-columns: 1fr 350px;

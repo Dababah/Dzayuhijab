@@ -142,21 +142,24 @@ export function HomeSections() {
         </div>
         <div className="bundle__tiers" key="bundle-tiers">
           <div>
-            <span>1</span>
+            <span>{t.tier1}</span>
             <strong>{formatPrice(189000)}</strong>
-            <small>{t.viewAll}</small>
+            <small>{t.tier1Desc}</small>
           </div>
           <div className="is-best">
-            <em>{t.bundle}</em>
-            <span>2</span>
+            <em>{t.tier2Badge}</em>
+            <span>{t.tier2}</span>
             <strong>{formatPrice(359000)}</strong>
-            <small>{t.viewAll}</small>
+            <small>{t.tier2Desc}</small>
           </div>
           <div>
-            <span>3</span>
+            <span>{t.tier3}</span>
             <strong>{formatPrice(519000)}</strong>
-            <small>{t.viewAll}</small>
+            <small>{t.tier3Desc}</small>
           </div>
+        </div>
+        <div className="bundle__cta" key="bundle-cta">
+          <Link href="/catalog" className="btn btn--primary">{t.channelCheckout} →</Link>
         </div>
       </motion.section>
 
