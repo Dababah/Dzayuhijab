@@ -30,7 +30,7 @@ export async function POST(request: Request) {
       .update(`${Date.now()}-${Math.random()}`)
       .digest("hex")
       .slice(0, 10);
-    console.error(`Order creation failed (${reference})`);
+    console.error(`Order creation failed (${reference})`, error);
     return Response.json(
       { error: "Pesanan belum dapat dibuat. Silakan coba kembali.", reference },
       { status: 500, headers: { "Cache-Control": "no-store" } },

@@ -71,6 +71,31 @@ export function Icon({ name, size = 20 }: { name: string; size?: number }) {
         <path d="M15 11h5v4h-5a2 2 0 1 1 0-4Z" />
       </>
     ),
+    instagram: (
+      <>
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <path d="M17.2 6.8h.01" />
+      </>
+    ),
+    whatsapp: (
+      <>
+        <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3Z" />
+        <path d="M8.8 8.3c.3 2.7 2.2 4.6 4.9 4.9l1.4-1.4-1.8-1.1-.8.5c-.5-.3-1-.8-1.3-1.3l.5-.8-1.1-1.8-1.8 1Z" />
+      </>
+    ),
+    tiktok: (
+      <>
+        <path d="M14 4v9.5a3.5 3.5 0 1 1-3.5-3.5" />
+        <path d="M14 5.5c.8 1.6 2.4 2.6 4.5 2.6" />
+      </>
+    ),
+    pin: (
+      <>
+        <path d="M12 21s7-5.8 7-11a7 7 0 1 0-14 0c0 5.2 7 11 7 11Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </>
+    ),
   };
   return (
     <svg

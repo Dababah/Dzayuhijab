@@ -5,12 +5,10 @@ import { formatPrice } from "@/lib/currency";
 
 export function ProductCard({
   product,
-  index,
   onAdd,
   labels,
 }: {
   product: Product;
-  index: number;
   onAdd: (product: Product) => void;
   labels: (typeof copy)[Lang];
 }) {
@@ -20,20 +18,11 @@ export function ProductCard({
       <Link href={`/product/${product.slug}`} className="product-card__image">
         <img
           src="/assets/seruni-hijab.png"
-          style={{
-            objectPosition: product.pos,
-            filter:
-              index === 1
-                ? "hue-rotate(15deg) saturate(.8)"
-                : index === 2
-                  ? "hue-rotate(-25deg) saturate(.65) brightness(1.08)"
-                  : "",
-          }}
           alt={`Hijab motif ${product.name}`}
         />
         <span className="stock-badge">
           <Icon name="alert" size={14} />
-          {labels.stock}
+          {t.stock}
         </span>
         <div className="swatches">
           <i />
@@ -50,7 +39,7 @@ export function ProductCard({
         <button
           onClick={() => onAdd(product)}
           className="icon-button add-button"
-          aria-label={`${labels.add} ${product.name}`}
+          aria-label={`${t.add} ${product.name}`}
         >
           <Icon name="bag" />
         </button>

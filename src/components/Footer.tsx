@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Brand } from "./Brand";
+import { Icon } from "./Icon";
 import { useLanguage } from "./LanguageProvider";
 import { type Lang } from "@/lib/data";
 
@@ -21,7 +22,6 @@ export function Footer() {
         <strong>{t.catalog}</strong>
         <Link href="/catalog">{t.catalog}</Link>
         <Link href="/track">{t.track}</Link>
-        <Link href="/howaski">{t.admin}</Link>
       </div>
       <div>
         <strong>{t.language}</strong>
@@ -40,6 +40,17 @@ export function Footer() {
       <div>
         <strong>Dari Sleman, Yogyakarta</strong>
         <p>Senin–Sabtu, 09.00–17.00 WIB</p>
+        <div className="footer-social">
+          <a href="https://www.instagram.com/hijab.bydzayu_/" target="_blank" rel="noreferrer">
+            <Icon name="instagram" size={18} />
+          </a>
+          <a href="https://wa.me/628123456789" target="_blank" rel="noreferrer">
+            <Icon name="whatsapp" size={18} />
+          </a>
+          <a href="https://www.tiktok.com/@dzayuhijab" target="_blank" rel="noreferrer">
+            <Icon name="tiktok" size={18} />
+          </a>
+        </div>
       </div>
       <small>© 2026 Dzayu Hijab. Hak cipta dilindungi.</small>
     </footer>

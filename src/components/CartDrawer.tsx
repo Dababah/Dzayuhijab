@@ -108,7 +108,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
         }
         setCartItems((items) =>
           items.map((item) =>
-            item.product.variantId === productName ? { ...item, quantity } : item,
+            item.product.variantId === productName
+              ? { ...item, quantity: Math.min(quantity, 20) }
+              : item,
           ),
         );
       },
@@ -190,7 +192,7 @@ export function CartDrawer() {
                           <span>{quantity}</span>
                           <button
                             type="button"
-                            onClick={() => updateItemQuantity(product.variantId, quantity + 1)}
+                            onClick={() => updateItemQuantity(product.variantId, Math.min(quantity + 1, 20))}
                             aria-label={`Increase ${product.name} quantity`}
                           >
                             +

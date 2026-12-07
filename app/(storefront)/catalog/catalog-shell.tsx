@@ -43,11 +43,10 @@ export function CatalogShell() {
         </label>
       </div>
       <div className="product-grid catalog-grid">
-        {visibleProducts.map((p, i) => (
+        {visibleProducts.map((p) => (
           <ProductCard
             key={p.name}
             product={p}
-            index={i % 3}
             onAdd={addToCart}
             labels={t}
           />

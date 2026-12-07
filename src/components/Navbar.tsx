@@ -84,15 +84,6 @@ export function Navbar() {
           <Icon name="clock" size={20} />
           <span>{t.track}</span>
         </Link>
-        <button
-          className={cartCount > 0 ? "has-items" : ""}
-          onClick={() => setCartOpen(true)}
-          aria-label={`${t.cart}, ${cartCount} item`}
-        >
-          <Icon name="bag" size={20} />
-          <span>{t.cart}</span>
-          <small>{cartCount}</small>
-        </button>
       </nav>
     </>
   );

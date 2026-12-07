@@ -15,10 +15,10 @@ export function HomeSections() {
   const { t } = useLanguage();
   const reduce = useReducedMotion();
   const reveal = {
-    initial: { opacity: 0, y: reduce ? 0 : 24 },
+    initial: { opacity: 0, y: reduce ? 0 : 20 },
     whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.2 },
-    transition: { duration: 0.48, ease: [0.2, 0, 0, 1] as [number, number, number, number] },
+    viewport: { once: true, amount: 0.18 },
+    transition: { duration: 0.5, ease: [0.2, 0, 0, 1] as [number, number, number, number] },
   };
 
   return (
@@ -42,9 +42,9 @@ export function HomeSections() {
             {t.hero.split(" ").map((word, i) => (
               <motion.span
                 key={`hero-word-${i}-${word}`}
-                initial={{ opacity: 0, y: reduce ? 0 : 18 }}
+                initial={{ opacity: 0, y: reduce ? 0 : 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.12 + i * 0.06, duration: 0.48, ease: [0.2, 0, 0, 1] }}
+                transition={{ delay: 0.12 + i * 0.05, duration: 0.48, ease: [0.2, 0, 0, 1] }}
               >
                 {word}{" "}
               </motion.span>
@@ -103,7 +103,6 @@ export function HomeSections() {
           {products.map((product, i) => (
             <ProductCard
               product={product}
-              index={i}
               key={product.name}
               onAdd={addToCart}
               labels={t}
@@ -169,27 +168,27 @@ export function HomeSections() {
         />
         <div className="channel-grid">
           <a href="https://www.instagram.com/hijab.bydzayu_/" target="_blank" rel="noreferrer">
-            <span>IG</span>
+            <Icon name="instagram" size={20} />
             <div>
               <strong>{t.channelInstagram}</strong>
               <small>{t.channelIGHandle}</small>
             </div>
-            <Icon name="arrow" />
+            <Icon name="arrow" size={16} />
           </a>
           <div>
-            <span>WA</span>
+            <Icon name="whatsapp" size={20} />
             <div>
               <strong>{t.channelWhatsApp}</strong>
               <small>{t.channelWADesc}</small>
             </div>
           </div>
           <a href="https://www.tiktok.com/@dzayuhijab" target="_blank" rel="noreferrer">
-            <span>TK</span>
+            <Icon name="tiktok" size={20} />
             <div>
               <strong>{t.channelTikTok}</strong>
               <small>{t.channelTKHandle}</small>
             </div>
-            <Icon name="arrow" />
+            <Icon name="arrow" size={16} />
           </a>
         </div>
       </section>
