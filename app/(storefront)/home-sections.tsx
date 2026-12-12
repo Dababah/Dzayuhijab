@@ -9,6 +9,9 @@ import { products } from "@/lib/data";
 import { formatPrice } from "@/lib/currency";
 import { useCart } from "@/components/CartDrawer";
 import { useLanguage } from "@/components/LanguageProvider";
+import { VantaEffect } from "@/components/VantaEffect";
+import Lottie from "lottie-react";
+import { Annotate } from "react-rough-notation";
 
 export function HomeSections() {
   const { addToCart } = useCart();
@@ -24,6 +27,7 @@ export function HomeSections() {
   return (
     <>
       <section className="hero">
+        <VantaEffect />
         <div className="hero__image" aria-hidden>
           <div className="satin satin--one" />
           <div className="satin satin--two" />
@@ -39,16 +43,18 @@ export function HomeSections() {
             {t.eyebrow}
           </motion.p>
           <h1 aria-label={t.hero}>
-            {t.hero.split(" ").map((word, i) => (
-              <motion.span
-                key={`hero-word-${i}-${word}`}
-                initial={{ opacity: 0, y: reduce ? 0 : 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.12 + i * 0.05, duration: 0.48, ease: [0.2, 0, 0, 1] }}
-              >
-                {word}{" "}
-              </motion.span>
-            ))}
+            <Annotate type="highlight" color="#b5b6db" strokeWidth={2} padding={4} delay={200}>
+              {t.hero.split(" ").map((word, i) => (
+                <motion.span
+                  key={`hero-word-${i}-${word}`}
+                  initial={{ opacity: 0, y: reduce ? 0 : 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.12 + i * 0.05, duration: 0.48, ease: [0.2, 0, 0, 1] }}
+                >
+                  {word}{" "}
+                </motion.span>
+              ))}
+            </Annotate>
           </h1>
           <motion.p
             initial={{ opacity: 0 }}
@@ -84,6 +90,13 @@ export function HomeSections() {
       </section>
 
       <section className="values section-shell">
+        <Lottie
+          animationUrl="https://assets9.lottiefiles.com/packages/lf20_jcikwtux.json"
+          loop
+          autoplay
+          speed={0.8}
+          style={{ width: 120, height: 120, margin: "0 auto 24px" }}
+        />
         {t.values.map((v, i) => (
           <motion.div
             {...reveal}

@@ -219,6 +219,8 @@ export function AdminShell() {
               Email owner
               <input
                 autoComplete="username"
+                id="admin-email"
+                name="email"
                 onChange={(event) => setEmail(event.target.value)}
                 required
                 type="email"
@@ -229,6 +231,8 @@ export function AdminShell() {
               Kata sandi
               <input
                 autoComplete="current-password"
+                id="admin-password"
+                name="password"
                 onChange={(event) => setPassword(event.target.value)}
                 required
                 type="password"
@@ -333,8 +337,10 @@ export function AdminShell() {
                       <form className="admin-verify-form" onSubmit={(event) => verifyPayment(event, order.id)}>
                         <input
                           aria-label={`Nominal yang diterima untuk ${order.orderNumber}`}
+                          id={`verify-amount-${order.id}`}
                           inputMode="numeric"
                           min={1}
+                          name={`amount-${order.id}`}
                           onChange={(event) =>
                             setAmounts((current) => ({ ...current, [order.id]: event.target.value }))
                           }
@@ -385,6 +391,8 @@ export function AdminShell() {
               <label>
                 Motif
                 <select
+                  id="inventory-variant"
+                  name="variantId"
                   onChange={(event) =>
                     setInventory((current) => ({ ...current, variantId: event.target.value }))
                   }
@@ -400,7 +408,9 @@ export function AdminShell() {
               <label>
                 Nama batch
                 <input
+                  id="inventory-batch-name"
                   maxLength={100}
+                  name="batchName"
                   onChange={(event) =>
                     setInventory((current) => ({ ...current, batchName: event.target.value }))
                   }
@@ -411,7 +421,9 @@ export function AdminShell() {
               <label>
                 Kode batch unik
                 <input
+                  id="inventory-batch-code"
                   maxLength={32}
+                  name="batchCode"
                   onChange={(event) =>
                     setInventory((current) => ({ ...current, batchCode: event.target.value.toUpperCase() }))
                   }
@@ -422,7 +434,9 @@ export function AdminShell() {
               <label>
                 Jumlah masuk
                 <input
+                  id="inventory-quantity"
                   min={1}
+                  name="quantity"
                   onChange={(event) =>
                     setInventory((current) => ({ ...current, quantity: event.target.value }))
                   }
@@ -434,7 +448,9 @@ export function AdminShell() {
               <label>
                 HPP per helai (Rp)
                 <input
+                  id="inventory-unit-cost"
                   min={1}
+                  name="unitCost"
                   onChange={(event) =>
                     setInventory((current) => ({ ...current, unitCost: event.target.value }))
                   }

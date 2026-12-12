@@ -27,7 +27,7 @@ export function Footer() {
         <strong>{t.language}</strong>
         <label className="footer-language">
           <span className="sr-only">Select language</span>
-          <select value={lang} onChange={(event) => setLang(event.target.value as Lang)} aria-label="Select language">
+          <select id="footer-language" name="language" value={lang} onChange={(event) => setLang(event.target.value as Lang)} aria-label="Select language">
             <option value="id">ID · Indonesia</option>
             <option value="en">EN · English</option>
             <option value="zh">中文 · Simplified</option>

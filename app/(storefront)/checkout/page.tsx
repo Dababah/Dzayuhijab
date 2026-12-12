@@ -113,7 +113,9 @@ export default function Checkout() {
             {t.fullName}
             <input
               autoComplete="name"
+              id="checkout-name"
               maxLength={120}
+              name="name"
               onChange={(event) => update("name", event.target.value)}
               required
               value={details.name}
@@ -123,7 +125,9 @@ export default function Checkout() {
             {t.whatsapp}
             <input
               autoComplete="tel"
+              id="checkout-phone"
               maxLength={24}
+              name="phone"
               onChange={(event) => update("phone", event.target.value)}
               required
               type="tel"
@@ -134,7 +138,9 @@ export default function Checkout() {
             {t.province}
             <input
               autoComplete="address-level1"
+              id="checkout-province"
               maxLength={100}
+              name="province"
               onChange={(event) => update("province", event.target.value)}
               required
               value={details.province}
@@ -144,7 +150,9 @@ export default function Checkout() {
             {t.city}
             <input
               autoComplete="address-level2"
+              id="checkout-city"
               maxLength={100}
+              name="city"
               onChange={(event) => update("city", event.target.value)}
               required
               value={details.city}
@@ -153,7 +161,9 @@ export default function Checkout() {
           <label>
             {t.district}
             <input
+              id="checkout-district"
               maxLength={100}
+              name="district"
               onChange={(event) => update("district", event.target.value)}
               required
               value={details.district}
@@ -163,7 +173,9 @@ export default function Checkout() {
             {t.fullAddress}
             <textarea
               autoComplete="street-address"
+              id="checkout-address"
               maxLength={500}
+              name="address"
               onChange={(event) => update("address", event.target.value)}
               required
               value={details.address}

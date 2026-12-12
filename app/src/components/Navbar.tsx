@@ -38,7 +38,7 @@ export function Navbar() {
         <div className="nav__actions">
           <label className="language">
             <span className="sr-only">Select language</span>
-            <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Select language">
+            <select id="navbar-language" name="language" value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Select language">
               <option value="id">ID · Indonesia</option>
               <option value="en">EN · English</option>
               <option value="zh">中文 · Simplified</option>

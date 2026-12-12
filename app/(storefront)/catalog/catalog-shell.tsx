@@ -37,7 +37,12 @@ export function CatalogShell() {
         <button className={filter === "floral" ? "active" : ""} aria-pressed={filter === "floral"} onClick={() => setFilter("floral")}>{t.filterFloral}</button>
         <label>
           {t.sortLabel}
-          <select value={sort} onChange={(event) => setSort(event.target.value as typeof sort)}>
+          <select
+            id="catalog-sort"
+            name="sort"
+            value={sort}
+            onChange={(event) => setSort(event.target.value as typeof sort)}
+          >
             <option value="newest">{t.sortNewest}</option>
             <option value="price">{t.sortPriceLow}</option>
           </select>

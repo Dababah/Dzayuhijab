@@ -67,7 +67,9 @@ export default function Track() {
           {t.orderNumber}
           <input
             autoComplete="off"
+            id="track-order-number"
             maxLength={16}
+            name="orderNumber"
             onChange={(event) => setOrderNumber(event.target.value.toUpperCase())}
             placeholder="DZY-A1B2C3D4E5F6"
             required
@@ -78,7 +80,9 @@ export default function Track() {
           {t.trackingToken}
           <input
             autoComplete="off"
+            id="track-token"
             maxLength={100}
+            name="trackingToken"
             onChange={(event) => setTrackingToken(event.target.value.trim())}
             required
             value={trackingToken}
