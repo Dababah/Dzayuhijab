@@ -2372,3 +2372,31 @@ footer > small {
 :where(section, [id]) {
   scroll-margin-top: 6rem;
 }
+
+
+/* Howaski responsive table and form usability */
+.admin .table-wrap {
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+.admin .panel table {
+  min-width: 680px;
+}
+.admin :where(input, select, textarea) {
+  min-height: 42px;
+}
+.admin :where(button, a, input, select):focus-visible {
+  outline-color: var(--b300);
+}
+@media (max-width: 760px) {
+  .admin-main {
+    min-width: 0;
+  }
+  .admin .panel {
+    min-width: 0;
+  }
+  .admin .table-wrap {
+    margin-inline: -2px;
+  }
+}
