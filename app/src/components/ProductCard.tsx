@@ -19,6 +19,7 @@ export function ProductCard({
         <img
           src="/assets/seruni-hijab.png"
           alt={`Hijab motif ${product.name}`}
+          style={{ objectPosition: product.pos }}
         />
         <span className="stock-badge">
           <Icon name="alert" size={14} />
