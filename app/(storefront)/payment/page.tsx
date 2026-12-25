@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { useLanguage } from "@/components/LanguageProvider";
 import { formatPrice } from "@/lib/currency";
+import { getWhatsAppBusinessHref } from "@/lib/contact";
 
 type CreatedOrder = {
   orderNumber: string;
@@ -82,6 +83,7 @@ function PaymentDetails() {
   const seconds = Math.floor((remaining % 60_000) / 1_000);
   const message = `Halo Dzayu, saya ingin konfirmasi pembayaran pesanan ${order.orderNumber} sebesar ${order.totalPayable.toLocaleString("id-ID")} (kode unik ${order.uniqueCode}).`;
   const paid = status?.paymentStatus === "PAID";
+  const whatsappHref = getWhatsAppBusinessHref(message) ?? `https://wa.me/?text=${encodeURIComponent(message)}`;
 
   return (
     <div className="payment narrow-page">
@@ -127,7 +129,7 @@ function PaymentDetails() {
       </div>
       <a
         className="button button--primary"
-        href={`https://wa.me/?text=${encodeURIComponent(message)}`}
+        href={whatsappHref}
         rel="noreferrer"
         target="_blank"
       >
