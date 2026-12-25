@@ -26,3 +26,8 @@ The seed creates product motifs and quantity pricing only. It deliberately does 
 - Run `pnpm run db:deploy` against the intended Neon branch before routing production traffic, then run `pnpm run db:seed` once per branch.
 
 The checkout is currently domestic Indonesia only, priced in IDR with a fixed Rp18,000 shipping estimate. QRIS payment is manual: pending orders are not recorded as revenue until an authorized Howaski operator checks the actual payment mutation and verifies the exact amount. Do not mark an order paid based on a screenshot.
+
+## Storefront contact
+
+- Optionally set `NEXT_PUBLIC_WHATSAPP_NUMBER` to the verified WhatsApp Business number in international format (digits only, without `+`).
+- When it is unset, the storefront does not display a direct WhatsApp Business link in the footer or channel section. The payment handoff keeps the generic WhatsApp share flow so customers can still send the prepared confirmation message.
