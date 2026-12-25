@@ -5,9 +5,11 @@ import { Brand } from "./Brand";
 import { Icon } from "./Icon";
 import { useLanguage } from "./LanguageProvider";
 import { type Lang } from "@/lib/data";
+import { getWhatsAppBusinessHref } from "@/lib/contact";
 
 export function Footer() {
   const { t, lang, setLang } = useLanguage();
+  const whatsappHref = getWhatsAppBusinessHref("Halo Dzayu Hijab, saya ingin bertanya tentang produk.");
   return (
     <footer>
       <div>
@@ -41,18 +43,20 @@ export function Footer() {
         <strong>Dari Sleman, Yogyakarta</strong>
         <p>Senin–Sabtu, 09.00–17.00 WIB</p>
         <div className="footer-social">
-          <a href="https://www.instagram.com/hijab.bydzayu_/" target="_blank" rel="noreferrer">
+          <a href="https://www.instagram.com/hijab.bydzayu_/" target="_blank" rel="noreferrer" aria-label="Instagram Dzayu Hijab">
             <Icon name="instagram" size={18} />
           </a>
-          <a href="https://wa.me/628123456789" target="_blank" rel="noreferrer">
-            <Icon name="whatsapp" size={18} />
-          </a>
-          <a href="https://www.tiktok.com/@dzayuhijab" target="_blank" rel="noreferrer">
+          {whatsappHref && (
+            <a href={whatsappHref} target="_blank" rel="noreferrer" aria-label="WhatsApp Dzayu Hijab">
+              <Icon name="whatsapp" size={18} />
+            </a>
+          )}
+          <a href="https://www.tiktok.com/@dzayuhijab" target="_blank" rel="noreferrer" aria-label="TikTok Dzayu Hijab">
             <Icon name="tiktok" size={18} />
           </a>
         </div>
       </div>
-      <small>© 2026 Dzayu Hijab. Hak cipta dilindungi.</small>
+      <small>© {new Date().getFullYear()} Dzayu Hijab. Hak cipta dilindungi.</small>
     </footer>
   );
 }
