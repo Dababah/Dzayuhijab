@@ -16,7 +16,7 @@ export function ProductShell({ product }: { product: Product }) {
   return (
     <div className="pdp section-shell">
       <div className="pdp__gallery">
-        <img src="/assets/seruni-hijab.png" alt={selectedProduct.name} />
+        <img src="/assets/seruni-hijab.png" alt={`Hijab motif ${selectedProduct.name}`} style={{ objectPosition: selectedProduct.pos }} />
         <div>
           <img src="/assets/seruni-hijab.png" alt="Detail motif" />
           <img src="/assets/seruni-hijab.png" alt="Detail bahan" />
