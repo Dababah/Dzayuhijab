@@ -176,7 +176,7 @@ export function CartDrawer() {
                 <div className="cart-lines">
                   {cartItems.map(({ product, quantity }) => (
                     <div className="cart-item" key={product.variantId}>
-                      <img src="/assets/seruni-hijab.png" alt={product.name} />
+                      <img src="/assets/seruni-hijab.png" alt={`Hijab motif ${product.name}`} style={{ objectPosition: product.pos }} />
                       <div>
                         <strong>{product.name}</strong>
                         <span>{t.cartItem}</span>
