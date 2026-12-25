@@ -12,11 +12,13 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { VantaEffect } from "@/components/VantaEffect";
 import Lottie from "lottie-react";
 import { Annotate } from "react-rough-notation";
+import { getWhatsAppBusinessHref } from "@/lib/contact";
 
 export function HomeSections() {
   const { addToCart } = useCart();
   const { t } = useLanguage();
   const reduce = useReducedMotion();
+  const whatsappHref = getWhatsAppBusinessHref("Halo Dzayu Hijab, saya ingin bertanya tentang produk.");
   const reveal = {
     initial: { opacity: 0, y: reduce ? 0 : 20 },
     whileInView: { opacity: 1, y: 0 },
@@ -191,13 +193,24 @@ export function HomeSections() {
             </div>
             <Icon name="arrow" size={16} />
           </a>
-          <div>
-            <Icon name="whatsapp" size={20} />
+          {whatsappHref ? (
+            <a href={whatsappHref} target="_blank" rel="noreferrer">
+              <Icon name="whatsapp" size={20} />
+              <div>
+                <strong>{t.channelWhatsApp}</strong>
+                <small>{t.channelWADesc}</small>
+              </div>
+              <Icon name="arrow" size={16} />
+            </a>
+          ) : (
             <div>
-              <strong>{t.channelWhatsApp}</strong>
-              <small>{t.channelWADesc}</small>
+              <Icon name="whatsapp" size={20} />
+              <div>
+                <strong>{t.channelWhatsApp}</strong>
+                <small>{t.channelWADesc}</small>
+              </div>
             </div>
-          </div>
+          )}
           <a href="https://www.tiktok.com/@dzayuhijab" target="_blank" rel="noreferrer">
             <Icon name="tiktok" size={20} />
             <div>
