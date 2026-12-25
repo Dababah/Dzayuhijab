@@ -2352,3 +2352,23 @@ footer > small {
     content: none;
   }
 }
+
+
+/* Accessibility and interaction polish */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--b500);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--b900);
+  background: var(--b100);
+}
+
+:where(input, select, textarea) {
+  accent-color: var(--b700);
+}
+
+:where(section, [id]) {
+  scroll-margin-top: 6rem;
+}
